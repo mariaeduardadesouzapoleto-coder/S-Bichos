@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Avalie a Só Bichos | Saúde animal!</title>
+    <!-- Carregamento do Tailwind CSS para estilização -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Configuração da Fonte Inter -->
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0f3f6; /* Fundo cinza claro */
+        }
+        /* Cor amarela personalizada inspirada na logo */
+        .color-primary {
+            background-color: #FFC300; /* Amarelo Vibrante */
+        }
+        .text-primary {
+            color: #FFC300;
+        }
+        .border-primary {
+            border-color: #FFC300;
+        }
+        /* Estilo para o botão WhatsApp (amarelo com hover verde) */
+        #submit-button {
+            background-color: #FFC300; /* Amarelo principal */
+            color: #1F2937; /* Cinza escuro */
+            transition: background-color 0.3s;
+        }
+        #submit-button:hover {
+            background-color: #10B981; /* Verde do WhatsApp no hover */
+            color: white; /* Texto branco no hover */
+            box-shadow: 0 10px 15px -3px rgba(16, 185, 129, 0.5), 0 4px 6px -2px rgba(16, 185, 129, 0.05); /* Sombra verde */
+        }
+        /* Esconder o radio button, mas usar o label */
+        .star-rating input[type="radio"] {
+            display: none;
+        }
+        /* Estilo da estrela quando não está marcada (cinza claro) */
+        .star-rating label {
+            color: #ccc;
+            cursor: pointer;
+            transition: color 0.2s;
+            font-size: 3.5rem; /* Estrelas maiores */
+            padding: 0 0.2rem;
+        }
+        /* Estilo da estrela marcada (amarelo) e das estrelas anteriores */
+        .star-rating input:checked ~ label {
+            color: #FFC300;
+        }
+        /* Estilo da estrela ao passar o mouse (hover), se ainda não foi marcada */
+        .star-rating:not(:checked) > label:hover,
+        .star-rating:not(:checked) > label:hover ~ label {
+            color: #FFD700;
+        }
+
+        /* Garantir que a tela seja preenchida e o conteúdo centralizado */
+        #app {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 1rem;
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+
+    <!-- Container Principal Centrado -->
+    <div id="app" class="w-full">
+        <!-- Card de Avaliação Centralizado e Maximizável -->
+        <div class="max-w-xl w-full">
+            <!-- Seção de Avaliação (Formulário) -->
+            <section class="bg-white shadow-2xl rounded-3xl p-8 md:p-12 mb-8">
+                
+                <!-- Cabeçalho do Card -->
+                <header class="text-center mb-8">
+                    <!-- Espaço para a Logo da Só Bichos -->
+                    <div class="mb-4">
+                        <img id="logo-placeholder" src="https://placehold.co/300x100/FFC300/1E3A8A?text=S%C3%B3+Bichos" alt="Logo Só Bichos" class="mx-auto w-full max-w-xs h-auto rounded-lg" onerror="this.onerror=null;this.src='https://placehold.co/300x100/FFC300/000000?text=S%C3%B3+Bichos'">
+                    </div>
+                    
+                    <h1 class="text-4xl md:text-5xl font-extrabold text-gray-800 mb-2">Avalie nosso Trabalho</h1>
+                    <p class="text-xl text-gray-600">Sua nota nos ajuda a melhorar. Deixe sua estrela!</p>
+                </header>
+
+                <div id="form-message" class="p-3 mb-4 rounded-lg hidden text-center font-medium" role="alert"></div>
+
+                <form id="rating-form" class="text-center">
+                    
+                    <div class="mb-10">
+                        <label class="block text-gray-700 text-lg font-bold mb-4">Quantas estrelas merecemos?</label>
+                        <div id="stars-input" class="star-rating flex flex-row-reverse justify-center text-6xl">
+                            <!-- 5 Estrelas -->
+                            <input type="radio" id="star5" name="rating" value="5" required><label for="star5" title="5 estrelas">★</label>
+                            <input type="radio" id="star4" name="rating" value="4"><label for="star4" title="4 estrelas">★</label>
+                            <input type="radio" id="star3" name="rating" value="3"><label for="star3" title="3 estrelas">★</label>
+                            <input type="radio" id="star2" name="rating" value="2"><label for="star2" title="2 estrelas">★</label>
+                            <input type="radio" id="star1" name="rating" value="1"><label for="star1" title="1 estrela">★</label>
+                        </div>
+                    </div>
+
+                    <button type="submit" id="submit-button" class="font-bold text-lg py-4 px-8 rounded-xl w-full transition duration-300 shadow-xl flex items-center justify-center transform hover:scale-[1.02]">
+                        <!-- Ícone de Chat/WhatsApp (SVG genérico) -->
+                        <svg class="w-6 h-6 mr-3" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2C6.477 2 2 6.477 2 12c0 3.656 1.884 6.945 4.75 8.718l-.515 1.547a.5.5 0 00.187.585.5.5 0 00.585-.187l1.547-.515A9.957 9.957 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 12 2zm3.5 12.5H8.5V9.5h7v5z"/></svg>
+                       
+                        <a href="https://wa.me/5518997144498?text=conversar%20sobre%20minha%20experiencia%20no%20whatsapp">Conversar sobre minha experiência no WhatsApp</a>
+                    </button>
+                    <p class="text-sm text-gray-500 mt-4">Sua nota será enviada automaticamente para nosso time de atendimento.</p>
+                </form>
+            </section>
+        
+            <!-- Rodapé (Informações de Debug) -->
+            <footer class="text-center text-xs text-gray-500 mt-6 p-4">
+                <p>ID do Usuário (Para Debug): <span id="current-user-id" class="font-mono text-gray-700 bg-gray-200 px-2 py-1 rounded">...</span></p>
+            </footer>
+        </div>
+    </div>
+
+    <!-- Scripts do Firebase -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { setLogLevel } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // =========================================================================
+        // ATENÇÃO: SUBSTITUA ESTE NÚMERO PELO WHATSAPP REAL DA ONG
+        // Formato: 55 + DDD + Número (apenas dígitos)
+        const whatsappNumber = '5511999999999'; 
+        // =========================================================================
+
+        // Configurações Globais do Firebase (Variáveis de Ambiente)
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+        const firebaseConfig = JSON.parse(typeof __firebase_config !== 'undefined' ? __firebase_config : '{}');
+        const initialAuthToken = typeof __initial_auth_token !== 'undefined' ? __initial_auth_token : null;
+
+        // Inicialização e Serviço
+        let auth;
+        let userId = null;
+        let isAuthReady = false;
+        
+        // Define o nível de log do Firestore (MANTIDO para o caso de querer reativar)
+        setLogLevel('debug');
+
+        // --- Elementos DOM ---
+        const ratingForm = document.getElementById('rating-form');
+        const formMessage = document.getElementById('form-message');
+        const currentUserIdEl = document.getElementById('current-user-id');
+        const submitButton = document.getElementById('submit-button');
+
+        // --- Funções de Utilitário ---
+
+        /**
+         * Exibe uma mensagem de feedback no formulário.
+         * @param {string} message - A mensagem a ser exibida.
+         * @param {string} type - Tipo de mensagem ('success' ou 'error').
+         */
+        function showFormMessage(message, type) {
+            formMessage.textContent = message;
+            formMessage.className = 'p-3 mb-4 rounded-lg text-center font-medium'; // Reset classes
+            if (type === 'success') {
+                formMessage.classList.add('bg-green-100', 'text-green-800');
+            } else {
+                formMessage.classList.add('bg-red-100', 'text-red-800');
+            }
+            formMessage.classList.remove('hidden');
+            
+            // Oculta a mensagem após 5 segundos
+            setTimeout(() => {
+                formMessage.classList.add('hidden');
+            }, 5000);
+        }
+        
+        // --- Inicialização e Eventos ---
+
+        /**
+         * Inicializa o Firebase e a autenticação (Apenas para obter o userId).
+         */
+        async function initFirebase() {
+            try {
+                const app = initializeApp(firebaseConfig);
+                auth = getAuth(app);
+
+                // Autenticação
+                if (initialAuthToken) {
+                    await signInWithCustomToken(auth, initialAuthToken);
+                } else {
+                    await signInAnonymously(auth);
+                }
+
+                // Ouve o estado de autenticação
+                onAuthStateChanged(auth, (user) => {
+                    if (user) {
+                        userId = user.uid;
+                        currentUserIdEl.textContent = userId;
+                        isAuthReady = true;
+                    } else {
+                        // Caso a autenticação falhe
+                        userId = null;
+                        currentUserIdEl.textContent = 'ERRO DE AUTENTICAÇÃO';
+                        isAuthReady = true;
+                    }
+                });
+                
+            } catch (error) {
+                console.error("Erro na inicialização do Firebase/Auth:", error);
+                currentUserIdEl.textContent = `ERRO: ${error.message}`;
+            }
+        }
+
+        // Listener do formulário de submissão
+        ratingForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const selectedStar = ratingForm.querySelector('input[name="rating"]:checked');
+
+            if (!selectedStar) {
+                showFormMessage('Por favor, selecione uma nota de 1 a 5 estrelas antes de continuar.', 'error');
+                return;
+            }
+
+            // Desabilita o botão e muda o texto
+            submitButton.disabled = true;
+            submitButton.textContent = 'Redirecionando...';
+
+            const stars = selectedStar.value;
+            const message = `Olá, avaliei o trabalho da Só Bichos com ${stars} estrelas no site e gostaria de conversar sobre a minha experiência. Meu ID de usuário (p/ referência) é ${userId || 'N/D'}.`;
+            
+            const url = `https://wa.me/5518997144498?text=conversar%20sobre%20minha%20experiencia%20no%20whatsapp`;
+
+            // Redireciona para o WhatsApp
+            window.open(url, '_blank');
+
+            // Feedback após o clique 
+            showFormMessage('Você está sendo redirecionado para o WhatsApp!', 'success');
+            
+            // Reabilita o botão após um pequeno delay (assumindo que o usuário clicou e a janela abriu)
+            setTimeout(() => {
+                submitButton.disabled = false;
+                submitButton.innerHTML = '<svg class="w-6 h-6 mr-3" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2C6.477 2 2 6.477 2 12c0 3.656 1.884 6.945 4.75 8.718l-.515 1.547a.5.5 0 00.187.585.5.5 0 00.585-.187l1.547-.515A9.957 9.957 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 12 2zm3.5 12.5H8.5V9.5h7v5z"/></svg>Conversar sobre minha experiência no WhatsApp';
+            }, 2000);
+        });
+
+        // Inicia tudo
+        initFirebase();
+    </script>
+</body>
+</html>
